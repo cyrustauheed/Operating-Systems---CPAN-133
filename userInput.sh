@@ -7,7 +7,7 @@ fi
 ask_priority(){
         priority=""
     while true; do
-        read -p "Prioirty?: " p
+        read -p "Priority?: " p
         case "$p" in
         "high") priority="High"
         break;;
@@ -37,6 +37,7 @@ ask_id() {
     count=$(($(wc -l < todo.txt) - 1))
     while true; do
         read -p "Enter task ID: " id
+        #2>/dev/null redirects error output to /dev/null, so if the user enters a non-integer, it won't print an error message, and keeps screen clear
         if [ "$id" -ge 1 -a "$id" -le "$count" ] 2>/dev/null; then
             return
         fi
@@ -52,15 +53,5 @@ create_task(){
     echo "Task Created: $title with description '$description' and priority $priority"
 }
 
-view_tasks() {
-    if [ $(wc -l < todo.txt) -le 1 ]; then
-        echo "No tasks available."
-        return
-    fi
-    while IFS='|' read -r id title description priority status; do
-        printf "%-4s| %-25.25s| %-25.25s| %-9s| %s\n" "$id" "$title" "$description" "$priority" "$status"
-    done < todo.txt
-}
-
-create_task
-view_tasks
+#create_task
+#view_tasks
