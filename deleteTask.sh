@@ -2,7 +2,7 @@
 # Delete a task. Needs userInput.sh loaded first (uses ask_id)
 
 delete_task() {
-    if [ $(wc -l < todo.txt) -le 1 ]; then
+    if [ ! -s todo.txt ]; then
         echo "No tasks available."
         return
     fi
@@ -13,8 +13,8 @@ delete_task() {
     grep -v "^$id|" todo.txt > temp.txt
     mv temp.txt todo.txt
 
-    # renumber the IDs (keeps the header line hopefully)
-    (head -n 1 todo.txt; tail -n +2 todo.txt | cut -d'|' -f2- | nl -w1 -s'|') > temp.txt
+    # renumber the IDs so they stay 1, 2, 3...
+    cut -d'|' -f2- todo.txt | nl -w1 -s'|' > temp.txt
     mv temp.txt todo.txt
     echo "Task deleted successfully."
 }

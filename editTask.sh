@@ -1,17 +1,15 @@
 #!/bin/bash
-# Edit a task. Needs userInput.sh loaded first (uses ask_id, ask_title, ask_priority)
+# Edit a task / mark a task Completed.
 
 edit_task() {
-    if [ $(wc -l < todo.txt) -le 1 ]; then
+    if [ ! -s todo.txt ]; then
         echo "No tasks available."
         return
     fi
-
     ask_id
-    line_number=$((id + 1)) 
 
     # get the current values of the task
-    line=$(sed -n "${line_number}p" todo.txt)
+    line=$(sed -n "${id}p" todo.txt)
     title=$(echo "$line" | cut -d'|' -f2)
     description=$(echo "$line" | cut -d'|' -f3)
     priority=$(echo "$line" | cut -d'|' -f4)
@@ -30,6 +28,31 @@ edit_task() {
     esac
 
     # replace that line in the file
-    sed -i "${line_number}c\\$id|$title|$description|$priority|$status" todo.txt
+    sed -i "${id}c\\$id|$title|$description|$priority|$status" todo.txt
     echo "Task $id updated successfully."
+}
+
+# Takes a task ID and changes its status to Completed
+complete_task() {
+    if [ ! -s todo.txt ]; then
+        echo "No tasks available."
+        return
+    fi
+    ask_id
+
+    # get the current values of the task
+    line=$(sed -n "${id}p" todo.txt)
+    title=$(echo "$line" | cut -d'|' -f2)
+    description=$(echo "$line" | cut -d'|' -f3)
+    priority=$(echo "$line" | cut -d'|' -f4)
+
+    status="Completed"
+
+    # replace that line in the file
+    sed -i "${id}c\\$id|$title|$description|$priority|$status" todo.txt
+    echo "Task $id marked as $status."
+
+    render_list "No." "Title" "Description" "Priority" "Status"
+    render_header_split
+    render_list "$id" "$title" "$description" "$priority" "$status"
 }

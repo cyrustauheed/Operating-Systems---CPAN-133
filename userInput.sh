@@ -1,23 +1,18 @@
 #!/bin/bash
 
-if [ ! -s todo.txt ]; then
-    echo "ID|Title|Description|Priority|Status" > todo.txt
-fi
+touch todo.txt
 #asks user for priority and verifies it is correct input
 ask_priority(){
-        priority=""
+    priority=""
     while true; do
-        read -p "Priority?: " p
-        case "$p" in
-        "high") priority="High"
-        break;;
-        "medium") priority="Medium"
-        break;;
-        "low") priority="Low"
-        break;;
-        *) echo "Please enter a valid priority: high, medium, low";;
+        read -p "Priority (High, Medium, Low): " p
+        case "${p,,}" in
+        "high") priority="High"; break;;
+        "medium") priority="Medium"; break;;
+        "low") priority="Low"; break;;
+        *) echo "Invalid priority. Choose High, Medium, or Low.";;
         esac
-        done
+    done
 }
 #asks user for title and limit checks it
 ask_title() {
@@ -34,10 +29,10 @@ ask_title() {
 }
 #Ask for a task ID until it is a number from 1 to the number of tasks
 ask_id() {
-    count=$(($(wc -l < todo.txt) - 1))
+    count=$(wc -l < todo.txt)
     while true; do
         read -p "Enter task ID: " id
-        #2>/dev/null redirects error output to /dev/null, so if the user enters a non-integer, it won't print an error message, and keeps screen clear
+        
         if [ "$id" -ge 1 -a "$id" -le "$count" ] 2>/dev/null; then
             return
         fi
@@ -45,7 +40,7 @@ ask_id() {
     done
 }
 create_task(){
-    id=$(wc -l < todo.txt)
+    id=$(($(wc -l < todo.txt) + 1))
     ask_title
     read -p "Description (Optional): " description
     ask_priority
@@ -54,4 +49,3 @@ create_task(){
 }
 
 #create_task
-#view_tasks
