@@ -46,7 +46,11 @@ complete_task() {
     description=$(echo "$line" | cut -d'|' -f3)
     priority=$(echo "$line" | cut -d'|' -f4)
 
+    if[$"status" != "Completed"]; then
     status="Completed"
+    else
+    status = "To-Do"
+    fi
 
     # replace that line in the file
     sed -i "${id}c\\$id|$title|$description|$priority|$status" todo.txt
