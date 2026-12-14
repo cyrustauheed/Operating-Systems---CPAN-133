@@ -61,3 +61,29 @@ complete_task() {
     render_header_split
     render_list "$id" "$title" "$description" "$priority" "$status"
 }
+
+# Takes a task ID and changes its status to In-progress
+in_progress_task() {
+    if [ ! -s todo.txt ]; then
+        echo "No tasks available."
+        return
+    fi
+    ask_id
+
+    # get the current values of the task
+    line=$(sed -n "${id}p" todo.txt)
+    title=$(echo "$line" | cut -d'|' -f2)
+    description=$(echo "$line" | cut -d'|' -f3)
+    priority=$(echo "$line" | cut -d'|' -f4)
+    status=$(echo "$line" | cut -d'|' -f5)
+
+    status="In-progress"
+
+    # replace that line in the file
+    sed -i "${id}c\\$id|$title|$description|$priority|$status" todo.txt
+    echo "Task $id marked as $status."
+
+    render_list "No." "Title" "Description" "Priority" "Status"
+    render_header_split
+    render_list "$id" "$title" "$description" "$priority" "$status"
+}

@@ -8,7 +8,7 @@ trap 'tput rmcup' EXIT
 
 source common.sh      # move_down, render_list, render_header_split
 source userInput.sh   # creates todo.txt if missing; create_task, ask_* helpers
-source editTask.sh    # edit_task, complete_task
+source editTask.sh    # edit_task, complete_task, in_progress_task
 source deleteTask.sh  # delete_task
 
 # Display the interactive menu
@@ -32,6 +32,7 @@ function display_menu() {
   move_down 1 3; echo "4. Edit a task"
   move_down 1 3; echo "5. Delete a task"
   move_down 1 3; echo "6. Mark a task as completed or incomplete"
+  move_down 1 3; echo "7. Mark a task as in-progress"
 }
 
 while(true)
@@ -55,6 +56,7 @@ do
     4) ./feature-1.sh; echo; edit_task ;;     # show the list first so the IDs are visible
     5) ./feature-1.sh; echo; delete_task ;;
     6) ./feature-1.sh; echo; complete_task ;;
+    7) ./feature-1.sh; echo; in_progress_task ;;
     h|H) FIRST_LOGIN=0 ;;
     0|q|Q) exit 0;;
     *) FIRST_LOGIN=0 ;; # Invalid option goes back to the menu
