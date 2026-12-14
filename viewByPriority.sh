@@ -9,7 +9,7 @@ while true; do
   read -r -p "Enter priority (High/Medium/Low), or q to return: " filter
   
   case "$filter" in
-    High|Medium|Low) ./feature-1.sh "$filter";;
+    High|Medium|Low) ./viewTask.sh "$filter";;
     0|q|Q) break;;
     *) echo "Invalid priority.";;
   esac

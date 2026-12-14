@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Feature 1: Interactive Menu By Wise
-chmod a+rx feature-1.sh feature-2.sh common.sh userInput.sh editTask.sh deleteTask.sh
+chmod a+rx viewTask.sh viewByPriority.sh common.sh userInput.sh editTask.sh deleteTask.sh
 
 tput smcup
 trap 'tput rmcup' EXIT
@@ -43,7 +43,7 @@ do
     display_menu
     FIRST_LOGIN=1
   else
-    ./feature-1.sh                                # after an action, always show the list
+    ./viewTask.sh                                # after an action, always show the list
     STARTING_LINE=$(( $(wc -l < todo.txt) + 2 ))  # put the prompt right under the list
   fi
 
@@ -52,11 +52,11 @@ do
   case "$option" in
     1) tput clear; create_task ;;
     2) ;;  # the list is shown at the top of the loop
-    3) ./feature-2.sh; FIRST_LOGIN=0 ;;
-    4) ./feature-1.sh; echo; edit_task ;;     # show the list first so the IDs are visible
-    5) ./feature-1.sh; echo; delete_task ;;
-    6) ./feature-1.sh; echo; complete_task ;;
-    7) ./feature-1.sh; echo; in_progress_task ;;
+    3) ./viewByPriority.sh; FIRST_LOGIN=0 ;;
+    4) ./viewTask.sh; echo; edit_task ;;     # show the list first so the IDs are visible
+    5) ./viewTask.sh; echo; delete_task ;;
+    6) ./viewTask.sh; echo; complete_task ;;
+    7) ./viewTask.sh; echo; in_progress_task ;;
     h|H) FIRST_LOGIN=0 ;;
     0|q|Q) exit 0;;
     *) FIRST_LOGIN=0 ;; # Invalid option goes back to the menu
