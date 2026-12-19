@@ -29,7 +29,6 @@ edit_task() {
 
     # replace that line in the file
     sed -i "${id}c\\$id|$title|$description|$priority|$status" todo.txt
-    echo "Task $id updated successfully."
 }
 
 # Takes a task ID and changes its status to Completed
@@ -55,11 +54,6 @@ complete_task() {
 
     # replace that line in the file
     sed -i "${id}c\\$id|$title|$description|$priority|$status" todo.txt
-    echo "Task $id marked as $status."
-
-    render_list "No." "Title" "Description" "Priority" "Status"
-    render_header_split
-    render_list "$id" "$title" "$description" "$priority" "$status"
 }
 
 # Takes a task ID and changes its status to In-progress
@@ -81,9 +75,4 @@ in_progress_task() {
 
     # replace that line in the file
     sed -i "${id}c\\$id|$title|$description|$priority|$status" todo.txt
-    echo "Task $id marked as $status."
-
-    render_list "No." "Title" "Description" "Priority" "Status"
-    render_header_split
-    render_list "$id" "$title" "$description" "$priority" "$status"
 }
