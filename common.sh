@@ -1,5 +1,5 @@
-STARTING_LINE=10
-LEFT_MARGIN=0
+STARTING_LINE=0
+LEFT_MARGIN=5
 FIRST_LOGIN=0
 
 # Dynamically move the cursor down by a specified number of lines
@@ -10,7 +10,7 @@ function move_down() {
 }
 
 function render_list() {
-  printf "%-5s %-20s %-35s %-10s %s\n" "$1" "$2" "$3" "$4" "$5"
+  printf "%-5s %-25s %-40s %-10s %s\n" "$1" "$2" "$3" "$4" "$5"
 }
 
 function render_header_split() {

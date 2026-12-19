@@ -1,16 +1,19 @@
 #!/bin/bash
 
 # Feature 1: Interactive Menu By Wise
-chmod a+rx feature-1.sh feature-2.sh
+chmod a+rx viewTask.sh viewByPriority.sh common.sh userInput.sh editTask.sh deleteTask.sh
 
 tput smcup
 trap 'tput rmcup' EXIT
 
-source common.sh
+source common.sh      # move_down, render_list, render_header_split
+source userInput.sh   # creates todo.txt if missing; create_task, ask_* helpers
+source editTask.sh    # edit_task, complete_task, in_progress_task
+source deleteTask.sh  # delete_task
 
 # Display the interactive menu
 function display_menu() {
-  clear
+  tput clear
   STARTING_LINE=10
   
   move_down 0; echo "======================================================================="
@@ -29,30 +32,35 @@ function display_menu() {
   move_down 1 3; echo "4. Edit a task"
   move_down 1 3; echo "5. Delete a task"
   move_down 1 3; echo "6. Mark a task as completed or incomplete"
+  move_down 1 3; echo "7. Mark a task as in-progress"
 }
 
 while(true)
 do
   if [ "$FIRST_LOGIN" -eq 0 ]; then
-    clear
+    tput clear
     STARTING_LINE=10
     display_menu
     FIRST_LOGIN=1
+  else
+    ./viewTask.sh                                # after an action, always show the list
+    STARTING_LINE=$(( $(wc -l < todo.txt) + 2 ))  # put the prompt right under the list
   fi
 
   move_down 2 6; read -p "Enter option: " option
 
   case "$option" in
-    1) choice=1 ;;
-    2) ./feature-1.sh ;;
-    3) ./feature-2.sh; FIRST_LOGIN=0 ;;
-    4) choice=4 ;;
-    5) choice=5 ;;
-    6) choice=6 ;;
+    1) tput clear; create_task ;;
+    2) ;;  # the list is shown at the top of the loop
+    3) ./viewByPriority.sh; FIRST_LOGIN=0 ;;
+    4) ./viewTask.sh; echo; edit_task ;;     # show the list first so the IDs are visible
+    5) ./viewTask.sh; echo; delete_task ;;
+    6) ./viewTask.sh; echo; complete_task ;;
+    7) ./viewTask.sh; echo; in_progress_task ;;
     h|H) FIRST_LOGIN=0 ;;
     0|q|Q) exit 0;;
     *) FIRST_LOGIN=0 ;; # Invalid option goes back to the menu
   esac
 done
 
-clear
+tput clear
